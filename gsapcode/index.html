@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GSAP Animation Studio & Master Interactive Showcase</title>
+  
+  <!-- SEO & Meta Tags -->
+  <meta name="description" content="A next-generation interactive GSAP showcase and learning studio featuring ScrollTrigger, Timelines, FLIP, 3D physics, and advanced staggers.">
+  <meta name="keywords" content="GSAP, GreenSock, ScrollTrigger, Web Animation, JavaScript, CSS3, 3D Tilt, Timelines">
+  <meta name="author" content="GSAP Master Studio">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,800&family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  
+  <!-- Master Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Custom Magnetic Cursor -->
+  <div class="cursor-dot" id="cursor-dot"></div>
+  <div class="cursor-ring" id="cursor-ring"></div>
+
+  <!-- Ambient Glowing Background Orbs -->
+  <div class="ambient-glow orb-1" id="orb-1"></div>
+  <div class="ambient-glow orb-2" id="orb-2"></div>
+  <div class="ambient-glow orb-3" id="orb-3"></div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="brand-logo magnetic-target">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">GSAP<span class="highlight">.STUDIO</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#hero" class="nav-link magnetic-target">Home</a>
+        <a href="#studio" class="nav-link magnetic-target">Studio</a>
+        <a href="#horizontal-showcase" class="nav-link magnetic-target">Horizontal Flow</a>
+        <a href="#chapters" class="nav-link magnetic-target">7 Chapters</a>
+        <a href="#metrics" class="nav-link magnetic-target">Metrics</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-outline magnetic-target" id="btn-open-cheatsheet">
+          <span>📜 Cheatsheet</span>
+        </button>
+        <a href="#chapters" class="btn btn-glow magnetic-target">
+          <span>Explore Hub 🚀</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="hero">
+    <div class="hero-content">
+      <div class="hero-badge" id="hero-badge">
+        <span class="badge-dot"></span>
+        <span>GSAP 3.12+ ULTIMATE ANIMATION SUITE</span>
+      </div>
+
+      <h1 class="hero-title" id="hero-title">
+        <span class="title-line">ANIMATE THE WEB</span>
+        <span class="title-line gradient-text">BEYOND LIMITS.</span>
+      </h1>
+
+      <p class="hero-subtitle" id="hero-subtitle">
+        An interactive, high-performance showcase engineered with <strong>GreenSock (GSAP 3)</strong>, 
+        <strong>ScrollTrigger</strong>, <strong>FLIP</strong>, <strong>TextPlugin</strong>, and <strong>3D Kinetics</strong>.
+      </p>
+
+      <div class="hero-cta-group" id="hero-cta">
+        <a href="#studio" class="btn btn-primary btn-lg magnetic-target">
+          <span>⚡ Launch Live Studio</span>
+        </a>
+        <a href="#chapters" class="btn btn-secondary btn-lg magnetic-target">
+          <span>📂 7 Interactive Chapters</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-scroll-indicator" id="hero-scroll-prompt">
+      <span>EXPLORE STUDIO</span>
+      <div class="scroll-chevron">↓</div>
+    </div>
+  </section>
+
+  <!-- Interactive Studio / Playground Section -->
+  <section class="section studio-section" id="studio">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Interactive Playground</span>
+        <h2>Live GSAP Timeline Studio</h2>
+        <p class="section-sub">Take total runtime command of multi-element kinetic sequences, scrub time, switch presets, and control frame rates.</p>
+      </div>
+
+      <div class="studio-card">
+        <!-- Stage Header with Mode Switcher -->
+        <div class="stage-control-bar">
+          <div class="stage-status">
+            <span class="live-indicator"></span>
+            <span>ENGINE: <strong>GSAP 3.12.5</strong></span>
+          </div>
+
+          <div class="preset-selector">
+            <span class="preset-label">Animation Preset:</span>
+            <button class="preset-btn active magnetic-target" data-preset="wave">Kinetic Wave</button>
+            <button class="preset-btn magnetic-target" data-preset="quantum">3D Quantum</button>
+            <button class="preset-btn magnetic-target" data-preset="neon">Neon Vortex</button>
+          </div>
+
+          <div class="stage-timer">
+            Time: <span id="studio-time">0.00s</span> / <span id="studio-duration">3.50s</span>
+          </div>
+        </div>
+
+        <!-- Master Visual Stage -->
+        <div class="stage-viewport" id="stage-viewport">
+          <div class="stage-canvas-grid"></div>
+          
+          <div class="stage-elements" id="stage-elements">
+            <div class="actor-card actor-1" id="actor-1">
+              <div class="actor-badge">A1</div>
+              <div class="actor-icon">⚡</div>
+              <h4>Kinetic Core</h4>
+            </div>
+
+            <div class="actor-card actor-2" id="actor-2">
+              <div class="actor-badge">A2</div>
+              <div class="actor-icon">🔮</div>
+              <h4>Quantum Flux</h4>
+            </div>
+
+            <div class="actor-card actor-3" id="actor-3">
+              <div class="actor-badge">A3</div>
+              <div class="actor-icon">✨</div>
+              <h4>Neon Pulse</h4>
+            </div>
+          </div>
+
+          <!-- Floating Orbit Particles -->
+          <div class="particle p-1"></div>
+          <div class="particle p-2"></div>
+          <div class="particle p-3"></div>
+        </div>
+
+        <!-- Scrubber & Progress Bar -->
+        <div class="studio-scrubber-row">
+          <label for="studio-slider">Seek Timeline:</label>
+          <div class="slider-wrapper">
+            <input type="range" id="studio-slider" min="0" max="1" step="0.001" value="0">
+            <div class="slider-fill" id="slider-fill"></div>
+          </div>
+          <span class="scrub-percent" id="studio-percent">0%</span>
+        </div>
+
+        <!-- Master Playback Panel -->
+        <div class="playback-dock">
+          <div class="playback-controls">
+            <button class="btn-dock magnetic-target" id="dock-play" title="Play">▶ Play</button>
+            <button class="btn-dock magnetic-target" id="dock-pause" title="Pause">⏸ Pause</button>
+            <button class="btn-dock magnetic-target" id="dock-reverse" title="Reverse">◀ Reverse</button>
+            <button class="btn-dock magnetic-target" id="dock-restart" title="Restart">↺ Restart</button>
+          </div>
+
+          <div class="time-scale-controls">
+            <span class="scale-label">Playback Speed:</span>
+            <button class="speed-btn magnetic-target" data-speed="0.5">0.5x</button>
+            <button class="speed-btn active magnetic-target" data-speed="1">1x</button>
+            <button class="speed-btn magnetic-target" data-speed="2">2x</button>
+            <button class="speed-btn magnetic-target" data-speed="4">4x</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pinned Horizontal Scroll Section -->
+  <section class="horizontal-scroll-container" id="horizontal-showcase">
+    <div class="horizontal-track" id="horizontal-track">
+      
+      <!-- Panel 1 -->
+      <div class="h-panel h-panel-1">
+        <div class="h-panel-inner">
+          <span class="h-tag">01 / ARCHITECTURE</span>
+          <h2>Ultra-Smooth 60FPS Tween Engine</h2>
+          <p>GSAP leverages optimized requestAnimationFrame loops and internal ticker synchronization to deliver buttery-smooth transforms without stutter.</p>
+          <div class="h-stat-pill">✨ Instant GPU acceleration</div>
+        </div>
+      </div>
+
+      <!-- Panel 2 -->
+      <div class="h-panel h-panel-2">
+        <div class="h-panel-inner">
+          <span class="h-tag">02 / SCROLLTRIGGER</span>
+          <h2>Effortless Scroll-Driven Physics</h2>
+          <p>Tie any tween to user scroll positions with configurable scrubbing, pinning, snapping, and viewport boundary triggers.</p>
+          <div class="h-stat-pill">🎯 Pinning + Parallax In 3 Lines</div>
+        </div>
+      </div>
+
+      <!-- Panel 3 -->
+      <div class="h-panel h-panel-3">
+        <div class="h-panel-inner">
+          <span class="h-tag">03 / FLIP PLUGIN</span>
+          <h2>Seamless Layout Morphing</h2>
+          <p>Animate between flex, grid, fixed positions, or completely different DOM parents seamlessly with zero jumpiness.</p>
+          <div class="h-stat-pill">🚀 First Last Invert Play</div>
+        </div>
+      </div>
+
+      <!-- Panel 4 -->
+      <div class="h-panel h-panel-4">
+        <div class="h-panel-inner">
+          <span class="h-tag">04 / ECOSYSTEM</span>
+          <h2>Extensible Plugin Architecture</h2>
+          <p>TextPlugin, MotionPath, Observer, CustomEase, and MorphSVG unite into the most capable animation suite on earth.</p>
+          <div class="h-stat-pill">🔮 Zero External Dependencies</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 7 Interactive Chapters Hub -->
+  <section class="section chapters-section" id="chapters">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Dedicated Modules</span>
+        <h2>7 Standalone Interactive Chapters</h2>
+        <p class="section-sub">Explore each GSAP concept with isolated runnable sandboxes, playback controls, and complete source code.</p>
+      </div>
+
+      <div class="chapters-grid">
+        
+        <!-- Chapter 1 -->
+        <div class="chapter-card magnetic-target">
+          <div class="card-top">
+            <span class="chapter-num">CH.01</span>
+            <span class="chapter-pill">GSAP Core</span>
+          </div>
+          <h3>Core Basics & Timelines</h3>
+          <p>Master <code>gsap.to()</code>, <code>gsap.from()</code>, timelines, easing curves, and runtime playback controls.</p>
+          <div class="card-bottom">
+            <a href="gsapcode/ch1/index.html" class="btn-chapter">Launch Chapter 01 →</a>
+          </div>
+        </div>
+
+        <!-- Chapter 2 -->
+        <div class="chapter-card magnetic-target">
+          <div class="card-top">
+            <span class="chapter-num">CH.02</span>
+            <span class="chapter-pill">ScrollTrigger</span>
+          </div>
+          <h3>ScrollTrigger Mastery</h3>
+          <p>Scroll-driven triggers, smooth scrub lag, pinning containers, and visual debugging markers.</p>
+          <div class="card-bottom">
+            <a href="gsapcode/ch2/index.html" class="btn-chapter">Launch Chapter 02 →</a>
+          </div>
+        </div>
+
+        <!-- Chapter 3 -->
+        <div class="chapter-card magnetic-target">
+          <div class="card-top">
+            <span class="chapter-num">CH.03</span>
+            <span class="chapter-pill">TextPlugin</span>
+          </div>
+          <h3>Text & Dynamic Typography</h3>
+          <p>Animated typewriter sequences, phrase morphing, blinking cursors, and custom text animation.</p>
+          <div class="card-bottom">
+            <a href="gsapcode/ch3/index.html" class="btn-chapter">Launch Chapter 03 →</a>
+          </div>
+        </div>
+
+        <!-- Chapter 4 -->
+        <div class="chapter-card magnetic-target">
+          <div class="card-top">
+            <span class="chapter-num">CH.04</span>
+            <span class="chapter-pill">Flip Plugin</span>
+          </div>
+          <h3>FLIP Layout Transitions</h3>
+          <p>Smooth state morphing between CSS grid and list layouts, and DOM node reparenting.</p>
+          <div class="card-bottom">
+            <a href="gsapcode/ch4/index.html" class="btn-chapter">Launch Chapter 04 →</a>
+          </div>
+        </div>
+
+        <!-- Chapter 5 -->
+        <div class="chapter-card magnetic-target">
+          <div class="card-top">
+            <span class="chapter-num">CH.05</span>
+            <span class="chapter-pill">Staggers & SVG</span>
+          </div>
+          <h3>2D Staggers & SVG Drawing</h3>
+          <p>Coordinate grid staggers (center, edges, random) and glowing SVG path stroke reveals.</p>
+          <div class="card-bottom">
+            <a href="gsapcode/ch5/index.html" class="btn-chapter">Launch Chapter 05 →</a>
+          </div>
+        </div>
+
+        <!-- Chapter 6 -->
+        <div class="chapter-card magnetic-target">
+          <div class="card-top">
+            <span class="chapter-num">CH.06</span>
+            <span class="chapter-pill">Horizontal Scroll</span>
+          </div>
+          <h3>Pinned Horizontal Scrolling</h3>
+          <p>Pure ScrollTrigger container pinning with horizontal xPercent transforms and parallax depths.</p>
+          <div class="card-bottom">
+            <a href="gsapcode/ch6/index.html" class="btn-chapter">Launch Chapter 06 →</a>
+          </div>
+        </div>
+
+        <!-- Chapter 7 -->
+        <div class="chapter-card magnetic-target">
+          <div class="card-top">
+            <span class="chapter-num">CH.07</span>
+            <span class="chapter-pill">3D & Magnetic</span>
+          </div>
+          <h3>3D Tilt & Magnetic Physics</h3>
+          <p>Mousemove 3D perspective rotation, dynamic specular glare, and elastic magnetic buttons.</p>
+          <div class="card-bottom">
+            <a href="gsapcode/ch7/index.html" class="btn-chapter">Launch Chapter 07 →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Numerical Metrics Section -->
+  <section class="section metrics-section" id="metrics">
+    <div class="container">
+      <div class="metrics-grid">
+        <div class="metric-card magnetic-target">
+          <div class="metric-value" data-target="60">0</div>
+          <span class="metric-suffix">FPS</span>
+          <div class="metric-label">Smooth GPU Render Rate</div>
+        </div>
+
+        <div class="metric-card magnetic-target">
+          <div class="metric-value" data-target="7">0</div>
+          <span class="metric-suffix">+</span>
+          <div class="metric-label">Dedicated Chapters & Demos</div>
+        </div>
+
+        <div class="metric-card magnetic-target">
+          <div class="metric-value" data-target="100">0</div>
+          <span class="metric-suffix">%</span>
+          <div class="metric-label">Hardware Accelerated Tweens</div>
+        </div>
+
+        <div class="metric-card magnetic-target">
+          <div class="metric-value" data-target="10">0</div>
+          <span class="metric-suffix">M+</span>
+          <div class="metric-label">Production Sites Powered Worldwide</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Code Cheatsheet Modal Drawer -->
+  <div class="cheatsheet-overlay" id="cheatsheet-overlay">
+    <div class="cheatsheet-drawer">
+      <div class="drawer-header">
+        <div class="drawer-title">
+          <span class="drawer-icon">📜</span>
+          <h3>GSAP 3 Quick Syntax Cheatsheet</h3>
+        </div>
+        <button class="btn-close-drawer" id="btn-close-cheatsheet">✕</button>
+      </div>
+
+      <div class="drawer-tabs">
+        <button class="tab-btn active" data-tab="tab-tween">Tween Basics</button>
+        <button class="tab-btn" data-tab="tab-timeline">Timelines</button>
+        <button class="tab-btn" data-tab="tab-scroll">ScrollTrigger</button>
+        <button class="tab-btn" data-tab="tab-flip">FLIP</button>
+        <button class="tab-btn" data-tab="tab-text">TextPlugin</button>
+      </div>
+
+      <div class="drawer-content">
+        <!-- Tab 1 -->
+        <div class="tab-pane active" id="tab-tween">
+          <h4>gsap.to() & gsap.from()</h4>
+          <pre><code>// Simple tween to new coordinates
+gsap.to(".box", {
+  x: 200,
+  y: 50,
+  rotation: 360,
+  duration: 1.5,
+  ease: "power2.out"
+});
+
+// Staggered reveal from hidden state
+gsap.from(".card", {
+  opacity: 0,
+  y: 40,
+  stagger: 0.1,
+  duration: 0.8,
+  ease: "back.out(1.7)"
+});</code></pre>
+        </div>
+
+        <!-- Tab 2 -->
+        <div class="tab-pane" id="tab-timeline">
+          <h4>gsap.timeline()</h4>
+          <pre><code>// Sequenced timeline with position parameter
+const tl = gsap.timeline({ repeat: -1, yoyo: true });
+
+tl.to("#box1", { x: 300, duration: 1 })
+  .to("#box2", { x: 300, duration: 1 }, "-=0.5") // Overlap by 0.5s
+  .to("#box3", { x: 300, duration: 1 }, "<");   // Start at same time as previous</code></pre>
+        </div>
+
+        <!-- Tab 3 -->
+        <div class="tab-pane" id="tab-scroll">
+          <h4>ScrollTrigger Plugin</h4>
+          <pre><code>gsap.registerPlugin(ScrollTrigger);
+
+// Scrub and Pin
+gsap.to("#target", {
+  x: 500,
+  rotation: 360,
+  scrollTrigger: {
+    trigger: "#target",
+    start: "top center",
+    end: "bottom 100px",
+    scrub: 1.5,
+    pin: true,
+    markers: false
+  }
+});</code></pre>
+        </div>
+
+        <!-- Tab 4 -->
+        <div class="tab-pane" id="tab-flip">
+          <h4>FLIP Plugin (Layout Morphing)</h4>
+          <pre><code>gsap.registerPlugin(Flip);
+
+// 1. Capture State
+const state = Flip.getState(".items");
+
+// 2. Change DOM / CSS Class
+container.classList.toggle("grid-view");
+
+// 3. Play Transition
+Flip.from(state, {
+  duration: 0.7,
+  ease: "power1.inOut",
+  stagger: 0.05
+});</code></pre>
+        </div>
+
+        <!-- Tab 5 -->
+        <div class="tab-pane" id="tab-text">
+          <h4>TextPlugin (Typewriter)</h4>
+          <pre><code>gsap.registerPlugin(TextPlugin);
+
+gsap.to("#heading", {
+  duration: 2,
+  text: "Hello GreenSock World!",
+  ease: "none",
+  delimiter: ""
+});</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">GSAP<span class="highlight">.STUDIO</span></span>
+        <p>A comprehensive GreenSock master showcase created with pair-programming intelligence.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#hero">Back to Top ↑</a>
+        <a href="gsapcode/ch1/index.html">Chapter 1</a>
+        <a href="gsapcode/ch2/index.html">Chapter 2</a>
+        <a href="gsapcode/ch3/index.html">Chapter 3</a>
+        <a href="gsapcode/ch4/index.html">Chapter 4</a>
+        <a href="gsapcode/ch5/index.html">Chapter 5</a>
+        <a href="gsapcode/ch6/index.html">Chapter 6</a>
+        <a href="gsapcode/ch7/index.html">Chapter 7</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 GSAP Master Studio. Engineered for frictionless web motion.</p>
+    </div>
+  </footer>
+
+  <!-- GSAP Scripts & Plugins -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>

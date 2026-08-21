@@ -1,0 +1,29 @@
+{
+  "name": "mern-nextjs-passport-auth",
+  "version": "1.0.0",
+  "description": "AuthVault - Enterprise MERN & Next.js 14 Passport.js Authentication Boilerplate with JWT, Google OAuth2, Nodemailer OTP & Auto Token Refresh",
+  "scripts": {
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "start:backend": "npm start --prefix backend",
+    "start:frontend": "npm start --prefix frontend",
+    "build:frontend": "npm run build --prefix frontend"
+  },
+  "keywords": [
+    "mern",
+    "nextjs",
+    "passportjs",
+    "jwt",
+    "oauth2",
+    "google-auth",
+    "nodemailer",
+    "authentication",
+    "refresh-token"
+  ],
+  "author": "AuthVault",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 7: GSAP 3D Tilt & Magnetic Physics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="header-nav">
+    <a href="../../index.html" class="back-link">← Back to Master Hub</a>
+    <span class="badge">3D & Physics</span>
+  </div>
+
+  <main class="container">
+    <header class="page-header">
+      <h1>Chapter 07: 3D Tilt & Magnetic Physics</h1>
+      <p class="subtitle">Interactive mousemove 3D perspective rotation, dynamic specular glare, and magnetic button attraction.</p>
+    </header>
+
+    <!-- 3D Tilt Stage -->
+    <section class="card-stage">
+      <div class="tilt-card-wrapper">
+        <div class="tilt-card" id="tilt-card">
+          <div class="card-glare" id="card-glare"></div>
+          <div class="card-inner">
+            <div class="chip">GSAP 3D</div>
+            <div class="card-art">✦ ✧ ✦</div>
+            <h2>Quantum Kinetic Card</h2>
+            <p>Move your cursor over this card to experience real-time 3D rotation with damped spring physics.</p>
+            <div class="card-footer-stats">
+              <span>RotX: <b id="rot-x">0°</b></span>
+              <span>RotY: <b id="rot-y">0°</b></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Magnetic Buttons Section -->
+    <section class="card">
+      <h2>Magnetic Attraction Buttons</h2>
+      <p class="desc">Hover close to these buttons to observe them magnetically tracking your cursor with elastic recoil.</p>
+
+      <div class="magnetic-row">
+        <button class="magnetic-btn" data-strength="30">
+          <span>✨ Explore Work</span>
+        </button>
+        <button class="magnetic-btn" data-strength="45">
+          <span>🚀 Launch Rocket</span>
+        </button>
+        <button class="magnetic-btn" data-strength="60">
+          <span>⚡ Turbo Mode</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Code & Concept Notes -->
+    <section class="grid-2">
+      <div class="card code-card">
+        <h3>💡 Magnetic Math & GSAP:</h3>
+        <pre><code>// Dynamic Magnetic Pull
+const dx = (e.clientX - rect.left - rect.width / 2);
+const dy = (e.clientY - rect.top - rect.height / 2);
+
+gsap.to(btn, {
+  x: dx * 0.4,
+  y: dy * 0.4,
+  duration: 0.3,
+  ease: "power2.out"
+});
+
+// Elastic Snap Back
+btn.addEventListener("mouseleave", () => {
+  gsap.to(btn, {
+    x: 0, y: 0,
+    duration: 0.7,
+    ease: "elastic.out(1, 0.3)"
+  });
+});</code></pre>
+      </div>
+
+      <div class="card concepts-card">
+        <h3>Interactive Mechanics</h3>
+        <ul class="concept-list">
+          <li><strong>Perspective 3D:</strong> Utilizing `perspective(1000px)` for natural depth perception.</li>
+          <li><strong>Elastic Ease:</strong> `elastic.out(1, 0.3)` provides realistic tactile bounce upon release.</li>
+          <li><strong>Interpolated Glare:</strong> Radial gradient background shifts dynamically relative to cursor angle.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="chapter-footer">
+      <a href="../../index.html" class="next-btn">Return to Master GSAP Hub 🚀</a>
+    </footer>
+  </main>
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>

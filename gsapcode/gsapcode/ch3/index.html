@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 3: GSAP TextPlugin Typography</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="header-nav">
+    <a href="../../index.html" class="back-link">← Back to Master Hub</a>
+    <span class="badge">TextPlugin</span>
+  </div>
+
+  <main class="container">
+    <header class="page-header">
+      <h1>Chapter 03: TextPlugin & Dynamic Typography</h1>
+      <p class="subtitle">Animate text replacement, typewriter effects, custom delimiters, and continuous phrase looping.</p>
+    </header>
+
+    <!-- Typewriter Live Card -->
+    <section class="card type-card">
+      <div class="typewriter-box">
+        <span class="fixed-prefix">Building modern web with </span>
+        <span class="animated-phrase" id="type-target">GSAP</span>
+        <span class="cursor" id="blinking-cursor">|</span>
+      </div>
+
+      <div class="controls-row">
+        <button class="btn btn-primary" id="btn-replay">↺ Replay Sequence</button>
+      </div>
+    </section>
+
+    <!-- Custom Live Text Tester -->
+    <section class="card custom-test-card">
+      <h3>Interactive Text Animator</h3>
+      <p class="desc">Type any sentence below and watch GSAP animate it into the box.</p>
+      
+      <div class="custom-input-group">
+        <input type="text" id="custom-input" placeholder="Type something cool..." value="GSAP makes animation frictionless & insanely fast!">
+        <button class="btn btn-accent" id="btn-animate-custom">Animate Text</button>
+      </div>
+
+      <div class="custom-output-box">
+        <span id="custom-target">Waiting for animation...</span>
+      </div>
+    </section>
+
+    <!-- Code & Concept Notes -->
+    <section class="grid-2">
+      <div class="card code-card">
+        <h3>💡 TextPlugin Syntax:</h3>
+        <pre><code>// 1. Register Plugin
+gsap.registerPlugin(TextPlugin);
+
+// 2. Typewriter Tween
+gsap.to("#target", {
+  duration: 2,
+  text: "New animated text phrase!",
+  ease: "none",
+  delimiter: ""
+});</code></pre>
+      </div>
+
+      <div class="card concepts-card">
+        <h3>Features & Configuration</h3>
+        <ul class="concept-list">
+          <li><strong>Typewriter Style:</strong> Animates character by character when <code>delimiter: ""</code>.</li>
+          <li><strong>Word by Word:</strong> Animates word replacements with <code>delimiter: " "</code>.</li>
+          <li><strong>Speed & Easing:</strong> Linear ease (<code>ease: "none"</code>) simulates genuine mechanical typing.</li>
+          <li><strong>Looping Sequences:</strong> Easily chain multiple texts in a master timeline.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="chapter-footer">
+      <a href="../ch4/index.html" class="next-btn">Next: Chapter 4 (FLIP Plugin) →</a>
+    </footer>
+  </main>
+
+  <!-- GSAP & TextPlugin -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>

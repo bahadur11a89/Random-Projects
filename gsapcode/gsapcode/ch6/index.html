@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 6: GSAP Horizontal Scrolling</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Scroll Indicator -->
+  <div class="scroll-tracker" id="scroll-tracker"></div>
+
+  <nav class="top-nav">
+    <a href="../../index.html" class="back-link">← Back to Master Hub</a>
+    <span class="badge">Horizontal Scroll</span>
+  </nav>
+
+  <!-- Intro Section -->
+  <header class="intro-section">
+    <div class="container">
+      <span class="section-tag">GSAP 3 ScrollTrigger</span>
+      <h1>Chapter 06: Pinned Horizontal Showcase</h1>
+      <p class="subtitle">Scroll vertically down to experience horizontal container translation powered by GSAP & ScrollTrigger.</p>
+      <div class="scroll-prompt">
+        <span>Scroll Down</span>
+        <div class="scroll-arrow">↓</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Horizontal Pinned Wrapper -->
+  <section class="horizontal-wrapper" id="horizontal-wrapper">
+    <div class="horizontal-slider" id="horizontal-slider">
+      
+      <!-- Panel 1 -->
+      <div class="panel panel-1">
+        <div class="panel-content">
+          <span class="panel-num">01</span>
+          <h2>Smooth Kinetic Translation</h2>
+          <p>Translate elements along the X-axis using <code>xPercent</code> tied directly to vertical scroll delta.</p>
+          <div class="panel-pill">Plugin: ScrollTrigger</div>
+        </div>
+      </div>
+
+      <!-- Panel 2 -->
+      <div class="panel panel-2">
+        <div class="panel-content">
+          <span class="panel-num">02</span>
+          <h2>Pinning Mechanics</h2>
+          <p>By locking the container with <code>pin: true</code>, the viewport stays fixed while panels glide across the screen.</p>
+          <div class="panel-pill">Ease: Power2.out</div>
+        </div>
+      </div>
+
+      <!-- Panel 3 -->
+      <div class="panel panel-3">
+        <div class="panel-content">
+          <span class="panel-num">03</span>
+          <h2>Parallax Internal Depths</h2>
+          <p>Independent multi-speed movement for foreground cards and background visual meshes.</p>
+          <div class="panel-pill">Scrub: 1.2</div>
+        </div>
+      </div>
+
+      <!-- Panel 4 -->
+      <div class="panel panel-4">
+        <div class="panel-content">
+          <span class="panel-num">04</span>
+          <h2>Award-Winning Webflow</h2>
+          <p>Deliver the luxury look and feel seen in top Awwwards and FWA winning portfolio sites.</p>
+          <div class="panel-pill">Next-Gen UX</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Outro Section -->
+  <section class="outro-section">
+    <div class="container">
+      <h2>Ready for the Next Level?</h2>
+      <p>Explore 3D interactive physics and magnetic elements in Chapter 7.</p>
+      <a href="../ch7/index.html" class="next-btn">Next: Chapter 7 (3D Physics) →</a>
+    </div>
+  </section>
+
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>

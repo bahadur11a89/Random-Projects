@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 5: GSAP Advanced Staggers & SVG Animations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="header-nav">
+    <a href="../../index.html" class="back-link">← Back to Master Hub</a>
+    <span class="badge">Staggers & SVG</span>
+  </div>
+
+  <main class="container">
+    <header class="page-header">
+      <h1>Chapter 05: Advanced Staggers & SVG Animation</h1>
+      <p class="subtitle">Grid coordinate staggers (center, edges, random) and glowing SVG path drawing.</p>
+    </header>
+
+    <!-- Stagger Matrix Grid -->
+    <section class="card">
+      <div class="card-header-flex">
+        <h2>2D Grid Stagger Matrix</h2>
+        <div class="button-row">
+          <button class="btn btn-sm active" data-from="center">From Center</button>
+          <button class="btn btn-sm" data-from="edges">From Edges</button>
+          <button class="btn btn-sm" data-from="random">Random</button>
+          <button class="btn btn-sm" data-from="start">From Top-Left</button>
+        </div>
+      </div>
+
+      <div class="stagger-grid" id="matrix-grid">
+        <!-- 30 Grid Dots created via JS -->
+      </div>
+    </section>
+
+    <!-- SVG Path Drawing Demo -->
+    <section class="card svg-card">
+      <h2>Animated SVG Path & Icon Drawing</h2>
+      <p class="desc">Animating SVG <code>strokeDashoffset</code> for dynamic line art reveals.</p>
+      
+      <div class="svg-container">
+        <svg class="svg-stage" viewBox="0 0 500 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Glowing Sine Wave Path -->
+          <path id="svg-wave" d="M10 100 Q 70 10, 130 100 T 250 100 T 370 100 T 490 100" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" fill="none"/>
+          
+          <!-- Geometric Hexagon -->
+          <polygon id="svg-poly" points="250,30 300,60 300,120 250,150 200,120 200,60" stroke="#ec4899" stroke-width="3" fill="none"/>
+          
+          <!-- Star Accent -->
+          <circle id="svg-circle" cx="250" cy="90" r="18" stroke="#a855f7" stroke-width="3" fill="rgba(168, 85, 247, 0.2)"/>
+        </svg>
+      </div>
+
+      <div class="controls-row">
+        <button class="btn btn-primary" id="btn-draw-svg">⚡ Re-draw SVG</button>
+      </div>
+    </section>
+
+    <!-- Code & Concept Notes -->
+    <section class="grid-2">
+      <div class="card code-card">
+        <h3>💡 Advanced Stagger Syntax:</h3>
+        <pre><code>gsap.to(".grid-item", {
+  scale: 0.1,
+  y: 40,
+  yoyo: true,
+  repeat: 1,
+  ease: "power1.inOut",
+  stagger: {
+    grid: [5, 6],
+    from: "center",
+    amount: 1.2
+  }
+});</code></pre>
+      </div>
+
+      <div class="card concepts-card">
+        <h3>Key Takeaways</h3>
+        <ul class="concept-list">
+          <li><strong>Grid Coordinate Math:</strong> GSAP computes distance from any origin point (`center`, `edges`, `random`).</li>
+          <li><strong>SVG Stroke Animation:</strong> Calculate path length and tween `strokeDashoffset` from `1000` to `0`.</li>
+          <li><strong>High Performance:</strong> Transforms and opacity utilize hardware composite layers.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="chapter-footer">
+      <a href="../ch6/index.html" class="next-btn">Next: Chapter 6 (Horizontal Scroll) →</a>
+    </footer>
+  </main>
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 4: GSAP FLIP Plugin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="header-nav">
+    <a href="../../index.html" class="back-link">← Back to Master Hub</a>
+    <span class="badge">Flip Plugin</span>
+  </div>
+
+  <main class="container">
+    <header class="page-header">
+      <h1>Chapter 04: FLIP Layout Transitions</h1>
+      <p class="subtitle"><strong>F</strong>irst, <strong>L</strong>ast, <strong>I</strong>nvert, <strong>P</strong>lay: Seamless state and layout morphing with zero jumpiness.</p>
+    </header>
+
+    <!-- Controls Bar -->
+    <div class="controls-bar">
+      <button class="btn btn-primary" id="btn-toggle-layout">🔀 Toggle Layout (Grid / List)</button>
+      <button class="btn btn-secondary" id="btn-shuffle">🎲 Shuffle Cards</button>
+    </div>
+
+    <!-- FLIP Container -->
+    <section class="flip-container grid-layout" id="flip-container">
+      <div class="flip-card" data-id="1">
+        <div class="card-glow"></div>
+        <div class="card-icon">⚡</div>
+        <div class="card-content">
+          <h3>Hardware Accelerated</h3>
+          <p>Transforms and opacity handled smoothly on the GPU.</p>
+        </div>
+      </div>
+
+      <div class="flip-card" data-id="2">
+        <div class="card-glow"></div>
+        <div class="card-icon">🎯</div>
+        <div class="card-content">
+          <h3>Flawless Reparenting</h3>
+          <p>Move DOM nodes anywhere without disrupting animation flow.</p>
+        </div>
+      </div>
+
+      <div class="flip-card" data-id="3">
+        <div class="card-glow"></div>
+        <div class="card-icon">✨</div>
+        <div class="card-content">
+          <h3>Auto Invert Math</h3>
+          <p>GSAP calculates delta positions and sizes automatically.</p>
+        </div>
+      </div>
+
+      <div class="flip-card" data-id="4">
+        <div class="card-glow"></div>
+        <div class="card-icon">🚀</div>
+        <div class="card-content">
+          <h3>Responsive Morph</h3>
+          <p>Seamlessly animate between responsive CSS classes.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Code & Concept Notes -->
+    <section class="grid-2">
+      <div class="card code-card">
+        <h3>💡 FLIP Pattern Code:</h3>
+        <pre><code>// 1. Capture Initial State
+const state = Flip.getState(".flip-card");
+
+// 2. Make DOM / CSS Class changes
+container.classList.toggle("list-layout");
+
+// 3. Animate smoothly from State to Current
+Flip.from(state, {
+  duration: 0.7,
+  ease: "power2.inOut",
+  stagger: 0.05,
+  scale: true,
+  absolute: true
+});</code></pre>
+      </div>
+
+      <div class="card concepts-card">
+        <h3>Why FLIP is Essential</h3>
+        <ul class="concept-list">
+          <li><strong>Zero Layout Thrashing:</strong> Avoids expensive real-time DOM layout recalculations.</li>
+          <li><strong>Complex Flex/Grid Transitions:</strong> Animate between <code>display: grid</code> and <code>display: flex</code> seamlessly.</li>
+          <li><strong>Parent Switching:</strong> Move elements across containers while animating their visual trajectory.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="chapter-footer">
+      <a href="../ch5/index.html" class="next-btn">Next: Chapter 5 (Stagger & SVG) →</a>
+    </footer>
+  </main>
+
+  <!-- GSAP & Flip -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
